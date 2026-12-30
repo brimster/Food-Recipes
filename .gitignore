@@ -1,8 +1,5 @@
 # Original HTML export (kept locally, not part of the Markdown repo)
 *.html
 
-# Conversion tooling (local only)
-convert_to_markdown.py
-
 # PhotoSwipe viewer assets (only used by the original HTML export)
 Recipes/Resources/

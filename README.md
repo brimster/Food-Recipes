@@ -7,6 +7,7 @@ A collection of 159 recipes in Markdown format, converted from an HTML recipe ex
 ```
 .
 ├── index.md                  # Table of contents with links to all recipes
+├── convert_to_markdown.py    # Script used to convert the original HTML export
 └── Recipes/
     ├── <Recipe Name>.md      # One Markdown file per recipe
     └── Images/               # Recipe photos (referenced relatively from the .md files)
@@ -25,3 +26,42 @@ Each recipe Markdown file contains:
 - Nutrition (when present)
 
 All image links are relative (`Images/...`), so the repository renders correctly anywhere it is cloned.
+
+## Conversion script usage
+
+`convert_to_markdown.py` regenerates the Markdown files from the original HTML export.
+
+**Prerequisites:** Python 3 with `beautifulsoup4` installed (`pip install beautifulsoup4`).
+
+**Command:**
+
+```bash
+python convert_to_markdown.py
+```
+
+**Expected directory layout** (the script works on the folder it lives in):
+
+```
+.
+├── convert_to_markdown.py
+├── index.html                → converted to index.md
+└── Recipes/
+    ├── <Recipe>.html         → converted to a sibling <Recipe>.md
+    └── Images/               → left in place, referenced relatively
+```
+
+**Behavior:**
+
+- **Incremental by default** — an HTML file is skipped if a sibling `.md` already exists, so hand-edited Markdown is preserved. Only new HTML files are converted, and each converted file is printed.
+- `index.md` is always regenerated from `index.html`; any recipe HTML file not listed there is automatically appended (using the title from the recipe itself).
+- **`--force`** — reconvert everything, overwriting all existing `.md` files:
+
+  ```bash
+  python convert_to_markdown.py --force
+  ```
+
+- The script never deletes or modifies the original `.html` files or images.
+
+**Adding a new recipe:** place the new `.html` in `Recipes/` (with its photos under `Recipes/Images/`), run the script, then commit and push.
+
+**What it handles:** recipe title, photos (including extra gallery images), metadata (prep/cook/total time, servings, source link, categories), ingredients (with section headers and manual bullets), description, directions (numbered steps, including repair of exporter quirks such as duplicated blocks, steps split mid-sentence, and manually numbered lines), notes, and nutrition. UI artifacts like "SCROLL TO PLAY THIS STEP" and photo-credit lines are stripped.

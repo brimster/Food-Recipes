@@ -1,6 +1,6 @@
 # Food Recipes
 
-A collection of 159 recipes in Markdown format, converted from an HTML recipe export.
+A collection of 164 recipes in Markdown format, converted from an HTML recipe export.
 
 ## Structure
 
@@ -52,13 +52,8 @@ python convert_to_markdown.py
 
 **Behavior:**
 
-- **Incremental by default** — an HTML file is skipped if a sibling `.md` already exists, so hand-edited Markdown is preserved. Only new HTML files are converted, and each converted file is printed.
+- **Incremental, non-destructive** — an HTML file is skipped if a sibling `.md` already exists, so hand-edited Markdown is preserved. Only new HTML files are converted, and each converted file is printed. Existing `.md` files are never overwritten — `index.md` is the only exception.
 - `index.md` is always regenerated from `index.html`; any recipe HTML file not listed there is automatically appended (using the title from the recipe itself).
-- **`--force`** — reconvert everything, overwriting all existing `.md` files:
-
-  ```bash
-  python convert_to_markdown.py --force
-  ```
 
 - The script never deletes or modifies the original `.html` files or images.
 

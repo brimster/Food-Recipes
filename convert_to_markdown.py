@@ -9,9 +9,10 @@ Handles quirks of the exporter:
   - section headers and manual bullets inside ingredients
   - PhotoSwipe gallery JSON as a source of extra recipe images
 
-Incremental by default: an HTML file is skipped if a sibling .md already exists,
-so hand-edited Markdown is preserved. Run with --force to reconvert everything.
-index.md is always regenerated so newly added recipes appear in the listing.
+Incremental: an HTML file is skipped if a sibling .md already exists, so
+hand-edited Markdown is preserved and existing recipe files are never
+overwritten. index.md is the sole exception -- it is always regenerated so
+newly added recipes appear in the listing.
 """
 import argparse
 import glob
@@ -548,9 +549,8 @@ def convert_index(html_path) -> str:
 def main():
     parser = argparse.ArgumentParser(
         description="Convert recipe HTML exports to Markdown. "
-                    "Skips HTML files that already have a sibling .md (incremental mode).")
-    parser.add_argument("--force", action="store_true",
-                        help="reconvert all HTML files, overwriting existing .md output")
+                    "Skips any HTML file whose sibling .md already exists; "
+                    "index.md is the only output that may be overwritten.")
     args = parser.parse_args()
 
     converted, skipped = [], []
@@ -568,7 +568,9 @@ def main():
     recipe_files = sorted(glob.glob(os.path.join(ROOT, "Recipes", "*.html")))
     for html_path in recipe_files:
         md_path = html_path[:-len(".html")] + ".md"
-        if os.path.exists(md_path) and not args.force:
+        # An existing .md always blocks reconversion unless it is index.md --
+        # the only file that may be overwritten with a new version.
+        if os.path.exists(md_path) and os.path.basename(md_path) != "index.md":
             skipped.append(html_path)
             continue
         try:
@@ -582,9 +584,7 @@ def main():
         print(f"converted: {os.path.relpath(md_path, ROOT)}")
 
     print(f"\nConverted {len(converted)} file(s); skipped {len(skipped)} HTML file(s) "
-          f"that already have a .md")
-    if skipped and not args.force:
-        print("Tip: run with --force to reconvert everything.")
+          f"that already have a .md (only index.md is overwritten)")
 
 
 if __name__ == "__main__":

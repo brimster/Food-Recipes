@@ -2,20 +2,20 @@
 
 ## Check-in policy (binding for all commits)
 
-When staging or committing to this repository, include **only**:
+When staging or committing to this repository, include only:
 
 - Markdown files (`.md`)
 - `convert_to_markdown.py`
+- Image resources referenced by the Markdown files (e.g. the `Recipes/Images/<GUID>/...` photos for new recipes) — a recipe's `.md` and its photos are always committed together
 
 **Never** add to a commit:
 
 - `.html` files (the original export — also covered by `.gitignore`)
-- `Recipes/Images/` or any other image/asset folders
-- any other binary or export artifacts, even if they show up as untracked
+- any other export artifacts or files not referenced by a Markdown file
 
-If new recipe photos exist on disk (e.g. new folders under `Recipes/Images/`), leave them uncommitted and mention them in the summary rather than committing them.
+When adding new recipes, verify that every `Images/...` link in the new `.md` files resolves to a file on disk, and stage those referenced files along with the Markdown.
 
-Rationale: this repository publishes the Markdown recipe collection plus the conversion script. Photos already tracked from the initial import stay as they are, but nothing new beyond `.md` files and the script gets checked in going forward.
+Rationale: the repository publishes the Markdown recipe collection, the conversion script, and the photos the Markdown links to — the relative `Images/...` links only render for someone cloning the repo if the photos are checked in.
 
 ## Related conventions
 

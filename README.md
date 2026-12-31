@@ -56,8 +56,8 @@ python convert_to_markdown.py
 - `index.md` is always regenerated from `index.html`; any recipe HTML file not listed there is automatically appended (using the title from the recipe itself).
 
 - The script never deletes or modifies the original `.html` files or images.
-- **Check-in policy:** going forward, commits to this repository contain only Markdown files (`.md`) and `convert_to_markdown.py`. New `.html` exports, images, and other assets are not checked in (photos already committed stay as they are).
+- **Check-in policy:** going forward, commits to this repository contain only Markdown files (`.md`), `convert_to_markdown.py`, and the image resources the Markdown files reference — new recipe photos under `Recipes/Images/` are committed together with their recipes. `.html` exports and other artifacts are not checked in.
 
-**Adding a new recipe:** place the new `.html` in `Recipes/` (with its photos under `Recipes/Images/`), run the script, then commit and push.
+**Adding a new recipe:** place the new `.html` in `Recipes/` (with its photos under `Recipes/Images/`), run the script, then commit and push — commit the recipe's `.md` together with the photos it references.
 
 **What it handles:** recipe title, photos (including extra gallery images), metadata (prep/cook/total time, servings, source link, categories), ingredients (with section headers and manual bullets), description, directions (numbered steps, including repair of exporter quirks such as duplicated blocks, steps split mid-sentence, and manually numbered lines), notes, and nutrition. UI artifacts like "SCROLL TO PLAY THIS STEP" and photo-credit lines are stripped.
